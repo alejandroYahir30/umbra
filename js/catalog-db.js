@@ -518,3 +518,143 @@
     };
 
 })();
+
+/* ========================================
+   UMBRA — PUBLICACIÓN DEL CATÁLOGO
+======================================== */
+
+(() => {
+
+    const catalog = window.UmbraCatalog;
+    const localList = catalog.list.bind(catalog);
+
+    // Convertir fotografías para exportarlas
+    function imageToBase64(blob) {
+
+        return new Promise((resolve, reject) => {
+
+            const reader = new FileReader();
+
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = reject;
+
+            reader.readAsDataURL(blob);
+
+        });
+
+    }
+
+    // Exportar productos publicados
+    catalog.exportPublished = async function () {
+
+        const products = (await localList()).filter(
+            product => product.published
+        );
+
+        const result = await Promise.all(
+
+            products.map(async product => {
+
+                const photos = {};
+
+                for (const [key, file] of Object.entries(
+                    product.photos || {}
+                )) {
+
+                    if (file instanceof Blob) {
+                        photos[key] = await imageToBase64(file);
+                    }
+
+                }
+
+                return {
+                    ...product,
+                    photos
+                };
+
+            })
+
+        );
+
+        const file = new Blob(
+            [JSON.stringify(result, null, 2)],
+            { type: "application/json" }
+        );
+
+        const url = URL.createObjectURL(file);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "products.json";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    };
+
+    // Cargar catálogo público desde GitHub
+    async function loadPublicCatalog() {
+
+        const response = await fetch("./products.json", {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("No se pudo cargar el catálogo público.");
+        }
+
+        const products = await response.json();
+
+        return Promise.all(
+
+            products.map(async product => {
+
+                const photos = {};
+
+                for (const [key, value] of Object.entries(
+                    product.photos || {}
+                )) {
+
+                    if (value) {
+
+                        const response = await fetch(value);
+
+                        photos[key] = await response.blob();
+
+                    }
+
+                }
+
+                return {
+                    ...product,
+                    photos
+                };
+
+            })
+
+        );
+
+    }
+
+    // Utilizar el catálogo público en GitHub Pages
+    if (window.location.hostname.endsWith(".github.io")) {
+
+        catalog.list = loadPublicCatalog;
+
+        catalog.get = async function (id) {
+
+            const products = await loadPublicCatalog();
+
+            return products.find(
+                product => product.id === id
+            );
+
+        };
+
+    }
+
+})();
