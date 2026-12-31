@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+
+    <title>UMBRA® — Sitio oficial</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVEGACIÓN -->
+
+    <header class="header" id="header">
+
+        <div class="brand-slot" id="brandSlot"></div>
+
+        <nav class="navigation">
+            <a href="#collection">Colección</a>
+            <a href="#about">Nosotros</a>
+        </nav>
+
+        <div class="header-actions">
+
+            <button class="icon-button" aria-label="Buscar">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="10.5" cy="10.5" r="6.5"/>
+                    <path d="M16 16L21 21"/>
+                </svg>
+            </button>
+
+            <button class="icon-button" aria-label="Bolsa de compras">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 7H20L21 22H3L4 7Z"/>
+                    <path d="M8 8V5A4 4 0 0 1 16 5V8"/>
+                </svg>
+            </button>
+
+            <button class="icon-button menu-button" id="menuButton"
+                aria-label="Abrir menú"
+                aria-expanded="false">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 8H21M3 16H21"/>
+                </svg>
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- MENÚ MÓVIL -->
+
+    <nav class="mobile-menu" id="mobileMenu">
+
+        <a href="#collection">Colección</a>
+
+        <a href="#about">Nosotros</a>
+
+    </nav>
+
+    <!-- LOGOTIPO ANIMADO -->
+
+    <a href="#intro" class="brand-logo" id="brandLogo" aria-label="UMBRA, inicio">
+
+        <img src="assets/images/logo.png" alt="UMBRA">
+
+    </a>
+
+    <main>
+
+        <!-- INTRO -->
+
+        <section class="intro" id="intro">
+
+            <div class="intro-top">
+
+                <span>MODA URBANA INDEPENDIENTE</span>
+
+                <span>DESDE 2026</span>
+
+            </div>
+
+            <div class="intro-bottom" id="introBottom">
+
+                <span class="intro-index">01 — 001</span>
+
+                <a href="#campaign" class="scroll-indicator">
+
+                    <span>DESLIZA PARA EXPLORAR</span>
+
+                    <span class="scroll-line"></span>
+
+                </a>
+
+                <span class="intro-index">MX / INTERNACIONAL</span>
+
+            </div>
+
+        </section>
+
+        <!-- CAMPAÑA PRINCIPAL -->
+
+        <section class="campaign" id="campaign">
+
+            <div class="campaign-background"></div>
+
+            <div class="campaign-overlay"></div>
+
+            <div class="campaign-index">
+
+                <span>UMBRA®</span>
+
+                <span>CAPÍTULO 001 / 2026</span>
+
+            </div>
+
+            <div class="campaign-content">
+
+                <span class="eyebrow">EL PRIMER CAPÍTULO</span>
+
+                <h1>NACIDA EN<br>LAS SOMBRAS.</h1>
+
+                <p>Más allá de lo ordinario.</p>
+
+                <a href="#collection" class="outline-button">
+
+                    DESCUBRE LA COLECCIÓN
+
+                    <span>↗</span>
+
+                </a>
+
+            </div>
+
+            <span class="campaign-number">001</span>
+
+        </section>
+
+        <!-- COLECCIÓN -->
+
+        <section class="collection" id="collection">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">CAPÍTULO 001</span>
+
+                    <h2>EL ORIGEN.</h2>
+
+                </div>
+
+            </div>
+
+            <!-- CATÁLOGO DINÁMICO -->
+
+            <div class="product-grid" id="productGrid"></div>
+
+        </section>
+
+        <!-- IDENTIDAD -->
+
+        <section class="about" id="about">
+
+            <span class="eyebrow">LA IDENTIDAD DE UMBRA</span>
+
+            <h2>
+
+                DISCIPLINA EN EL DISEÑO.<br>
+
+                PRESENCIA EN SILENCIO.
+
+            </h2>
+
+            <span class="about-signature">UMBRA POR SIEMPRE.</span>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <img src="assets/images/logo.png" alt="UMBRA">
+
+        <div class="footer-bottom">
+
+            <span>© 2026 UMBRA</span>
+
+            <span>Experiencia digital por Velora Studio.</span>
+
+        </div>
+
+    </footer>
+
+    <!-- LIBRERÍAS DE ANIMACIÓN -->
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+    <!-- JAVASCRIPT PRINCIPAL -->
+
+    <script src="js/main.js"></script>
+
+    <script src="js/catalog-db.js"></script>
+
+    <script src="js/products.js"></script>
+
+</body>
+</html>

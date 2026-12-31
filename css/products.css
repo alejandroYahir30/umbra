@@ -1,0 +1,729 @@
+
+/* ========================================
+   UMBRA — PRODUCT COLLECTION
+   Designed by Velora Studio
+======================================== */
+
+/* ========================================
+   TARJETAS DE PRODUCTOS
+======================================== */
+
+.umbra-product-card {
+    display: block;
+
+    width: 100%;
+    padding: 0;
+
+    color: inherit;
+    background: transparent;
+    border: none;
+
+    text-align: left;
+    cursor: pointer;
+}
+
+.umbra-product-card .product-image {
+    display: block;
+
+    position: relative;
+
+    aspect-ratio: 4 / 5;
+
+    background: #111111;
+
+    overflow: hidden;
+}
+
+.umbra-photo {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    background: #111111;
+
+    overflow: hidden;
+}
+
+.umbra-photo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.umbra-product-card .umbra-photo {
+    transition: transform 0.65s
+        cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.umbra-product-card:hover .umbra-photo {
+    transform: scale(1.05);
+}
+
+.umbra-product-card .product-arrow {
+    transition: transform 0.25s ease;
+}
+
+.umbra-product-card:hover .product-arrow {
+    transform: translate(3px, -3px);
+}
+
+.umbra-product-card .product-information > div {
+    min-width: 0;
+}
+
+.umbra-product-card h3 {
+    overflow-wrap: anywhere;
+}
+
+.umbra-card-price {
+    color: #eeeeee !important;
+    margin-top: 8px !important;
+}
+
+.umbra-card-status {
+    color: #aaaaaa !important;
+    letter-spacing: 2px;
+}
+
+.umbra-catalog-empty {
+    grid-column: 1 / -1;
+
+    color: #888888;
+    font-size: 12px;
+    letter-spacing: 3px;
+
+    padding: 30px 0;
+}
+
+/* ========================================
+   VENTANA PRINCIPAL DEL PRODUCTO
+======================================== */
+
+.umbra-dialog {
+    position: fixed;
+
+    inset: 0;
+    margin: auto;
+    padding: 0;
+
+    width: min(1180px, calc(100vw - 64px));
+
+    max-width: none;
+    max-height: calc(100dvh - 56px);
+
+    background: #111111;
+    color: #efeeeb;
+
+    border: 1px solid #333333;
+
+    overflow: auto;
+    overscroll-behavior: contain;
+
+    scrollbar-color: #555555 #111111;
+
+    font-family: var(--font-main, Arial, sans-serif);
+}
+
+.umbra-dialog[open] {
+    animation: umbraDialogEnter 0.3s ease both;
+}
+
+.umbra-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(9px);
+}
+
+@keyframes umbraDialogEnter {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* ========================================
+   ENCABEZADO DE LA VENTANA
+======================================== */
+
+.umbra-dialog-head {
+    position: sticky;
+    top: 0;
+
+    min-height: 60px;
+    padding: 0 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #111111;
+
+    border-bottom: 1px solid #292929;
+
+    z-index: 5;
+}
+
+.umbra-dialog-head span {
+    color: #aaaaaa;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.umbra-close {
+    width: 40px;
+    height: 40px;
+
+    color: #eeeeee;
+    background: transparent;
+
+    border: none;
+
+    font-size: 28px;
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+.umbra-close:hover {
+    color: #888888;
+}
+
+/* ========================================
+   DISTRIBUCIÓN DE LA VENTANA
+======================================== */
+
+.umbra-dialog-body {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(0, 0.85fr);
+}
+
+/* ========================================
+   GALERÍA
+======================================== */
+
+.umbra-gallery {
+    padding: 25px;
+
+    min-width: 0;
+
+    border-right: 1px solid #292929;
+}
+
+.umbra-main-view {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 5;
+
+    max-height: 55dvh;
+
+    background: #080808;
+
+    overflow: hidden;
+}
+
+.umbra-main-view .umbra-photo {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: #080808;
+}
+
+.umbra-main-view img {
+    object-fit: contain;
+}
+
+/* ========================================
+   INDICADOR DE FOTOGRAFÍA
+======================================== */
+
+.umbra-view-name {
+    position: absolute;
+
+    bottom: 12px;
+    left: 12px;
+
+    padding: 8px 10px;
+
+    background: rgba(8, 8, 8, 0.85);
+    color: #cccccc;
+
+    font-size: 10px;
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+
+    pointer-events: none;
+
+    z-index: 2;
+}
+
+/* ========================================
+   FLECHAS DE NAVEGACIÓN
+======================================== */
+
+.umbra-prev,
+.umbra-next {
+    position: absolute;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 38px;
+    height: 45px;
+
+    display: grid;
+    place-items: center;
+
+    background: rgba(8, 8, 8, 0.65);
+    color: #eeeeee;
+
+    border: 1px solid #555555;
+
+    font-size: 24px;
+
+    cursor: pointer;
+    z-index: 3;
+
+    transition: background 0.2s ease;
+}
+
+.umbra-prev {
+    left: 12px;
+}
+
+.umbra-next {
+    right: 12px;
+}
+
+.umbra-prev:hover,
+.umbra-next:hover {
+    background: #333333;
+}
+
+/* ========================================
+   MINIATURAS
+======================================== */
+
+.umbra-thumbs {
+    display: grid;
+
+    grid-template-columns:
+        repeat(var(--view-count, 3), minmax(0, 1fr));
+
+    gap: 8px;
+
+    margin-top: 12px;
+}
+
+.umbra-thumb {
+    min-width: 0;
+
+    padding: 0 0 10px;
+
+    background: transparent;
+    color: #888888;
+
+    border: 1px solid #333333;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.umbra-thumb .umbra-photo {
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 4 / 5;
+
+    margin-bottom: 9px;
+}
+
+.umbra-thumb span {
+    display: block;
+
+    font-size: 9px;
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+}
+
+.umbra-thumb:hover {
+    color: #ffffff;
+    border-color: #777777;
+}
+
+.umbra-thumb[aria-pressed="true"] {
+    color: #ffffff;
+    border-color: #dddddd;
+}
+
+/* ========================================
+   INFORMACIÓN DEL PRODUCTO
+======================================== */
+
+.umbra-info {
+    min-width: 0;
+
+    padding: clamp(25px, 4vw, 60px);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.umbra-drop {
+    color: #888888;
+
+    font-size: 10px;
+    letter-spacing: 2.5px;
+
+    margin-bottom: 18px;
+}
+
+.umbra-info h2 {
+    font-family: var(--font-display, Arial, sans-serif);
+
+    font-size: clamp(30px, 4vw, 54px);
+    font-weight: 600;
+
+    line-height: 1;
+
+    letter-spacing: -0.045em;
+
+    overflow-wrap: anywhere;
+}
+
+.umbra-color {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    color: #aaaaaa;
+
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    margin-top: 22px;
+}
+
+.umbra-color-dot {
+    display: block;
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+    border: 1px solid #aaaaaa;
+}
+
+.umbra-price {
+    font-size: 17px;
+
+    color: #eeeeee;
+
+    margin-top: 18px;
+}
+
+.umbra-description {
+    color: #aaaaaa;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    margin-top: 25px;
+
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.umbra-color[hidden],
+.umbra-price[hidden],
+.umbra-description[hidden] {
+    display: none;
+}
+
+/* ========================================
+   SELECTOR DE TALLAS
+======================================== */
+
+.umbra-size-group {
+    min-width: 0;
+
+    border: none;
+    border-top: 1px solid #333333;
+
+    margin-top: 30px;
+    padding: 23px 0 0;
+}
+
+.umbra-size-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.umbra-selected {
+    color: #888888;
+
+    font-size: 10px;
+    letter-spacing: 0;
+
+    text-transform: none;
+}
+
+.umbra-sizes {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(44px, 1fr));
+
+    gap: 8px;
+
+    margin-top: 16px;
+}
+
+.umbra-size {
+    height: 48px;
+
+    background: transparent;
+    color: #dddddd;
+
+    border: 1px solid #444444;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.umbra-size:hover:not(:disabled) {
+    border-color: #aaaaaa;
+}
+
+.umbra-size[aria-pressed="true"] {
+    background: #efeeeb;
+
+    color: #080808;
+
+    border-color: #efeeeb;
+}
+
+.umbra-size:disabled {
+    opacity: 0.35;
+
+    cursor: not-allowed;
+
+    text-decoration: line-through;
+}
+
+/* ========================================
+   AGREGAR AL CARRITO
+======================================== */
+
+.umbra-add {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    width: 100%;
+    min-height: 55px;
+
+    padding: 15px 18px;
+
+    background: #efeeeb;
+    color: #080808;
+
+    border: 1px solid #efeeeb;
+
+    margin-top: 24px;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+.umbra-add:hover:not(:disabled) {
+    background: transparent;
+    color: #eeeeee;
+}
+
+.umbra-add:disabled {
+    opacity: 0.35;
+
+    cursor: not-allowed;
+}
+
+.umbra-feedback {
+    color: #999999;
+
+    margin-top: 12px;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
+.umbra-dialog button:focus-visible,
+.umbra-product-card:focus-visible {
+    outline: 2px solid #eeeeee;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   RESPONSIVE — CELULARES
+======================================== */
+
+@media (max-width: 768px) {
+
+    .umbra-dialog {
+        width: 100%;
+        height: 100dvh;
+
+        max-width: 100%;
+        max-height: 100dvh;
+
+        margin: 0;
+
+        border: none;
+    }
+
+    .umbra-dialog-head {
+        padding: 0 16px;
+        min-height: 55px;
+    }
+
+    .umbra-dialog-body {
+        grid-template-columns: 1fr;
+    }
+
+    .umbra-gallery {
+        padding: 12px;
+        border-right: none;
+    }
+
+    .umbra-main-view {
+        max-height: 52dvh;
+    }
+
+    .umbra-thumbs {
+        gap: 6px;
+    }
+
+    .umbra-thumb {
+        padding-bottom: 8px;
+    }
+
+    .umbra-thumb .umbra-photo {
+        aspect-ratio: 1 / 1;
+        margin-bottom: 6px;
+    }
+
+    .umbra-thumb span {
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+
+    .umbra-info {
+        padding: 25px 20px 40px;
+    }
+
+    .umbra-info h2 {
+        font-size: 32px;
+    }
+
+    .umbra-description {
+        font-size: 12px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .umbra-dialog[open] {
+        animation: none;
+    }
+
+    .umbra-product-card .umbra-photo {
+        transition: none;
+    }
+
+}
+
+/* ========================================
+   TAMAÑO DE TARJETAS EN COMPUTADORA
+======================================== */
+
+@media (min-width: 1024px) {
+
+    .product-grid {
+        grid-template-columns: repeat(
+            auto-fill,
+            minmax(250px, 300px)
+        );
+
+        gap: 25px;
+
+        justify-content: start;
+    }
+
+    .umbra-product-card {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .umbra-product-card .product-image {
+        aspect-ratio: 4 / 5;
+    }
+
+}

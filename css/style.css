@@ -1,0 +1,729 @@
+
+/* ========================================
+   UMBRA — OFFICIAL WEBSITE
+   Designed by Velora Studio
+======================================== */
+
+:root {
+    --black: #080808;
+    --surface: #111111;
+    --charcoal: #191919;
+    --white: #efeeeb;
+    --muted: #858585;
+    --line: #292929;
+    --header-height: 82px;
+    --page-padding: 5%;
+    --font-main: "Inter", sans-serif;
+    --font-display: "Space Grotesk", sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-padding-top: var(--header-height);
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: var(--white);
+    color: var(--black);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--header-height);
+    padding: 0 var(--page-padding);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(8, 8, 8, 0.96);
+    border-bottom: 1px solid var(--line);
+
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.header.is-active {
+    pointer-events: auto;
+}
+
+.brand-slot {
+    width: 155px;
+    height: 54px;
+    flex-shrink: 0;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 42px;
+}
+
+.navigation a {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: color 0.25s ease;
+}
+
+.navigation a:hover {
+    color: var(--muted);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.icon-button {
+    background: transparent;
+    border: 0;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 30px;
+}
+
+.icon-button svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 1.3;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.menu-button {
+    display: none;
+}
+
+.mobile-menu {
+    display: none;
+}
+
+/* ========================================
+   ANIMATED LOGO
+======================================== */
+
+.brand-logo {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+
+    width: 85vw;
+    height: 65vh;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 110;
+    will-change: transform, width, height;
+}
+
+/* ========================================
+   INTRO
+======================================== */
+
+.intro {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 420px;
+    background: var(--black);
+}
+
+.intro-top {
+    position: absolute;
+    top: 32px;
+    left: var(--page-padding);
+    right: var(--page-padding);
+
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.intro-bottom {
+    position: absolute;
+    bottom: 32px;
+    left: var(--page-padding);
+    right: var(--page-padding);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.intro-index {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+
+    white-space: nowrap;
+}
+
+.scroll-indicator span:first-child {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.scroll-line {
+    position: relative;
+    width: 1px;
+    height: 42px;
+    background: #303030;
+    overflow: hidden;
+}
+
+.scroll-line::after {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--white);
+    animation: scrollPulse 2s infinite;
+}
+
+@keyframes scrollPulse {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(200%);
+    }
+}
+
+/* ========================================
+   CAMPAIGN
+======================================== */
+
+.campaign {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    align-items: flex-end;
+
+    padding: 100px var(--page-padding) 70px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.campaign-background {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 75% 30%,
+            #333333 0%,
+            #171717 35%,
+            #080808 80%
+        );
+
+    background-size: cover;
+    background-position: center;
+
+    z-index: -2;
+}
+
+.campaign-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.85),
+        rgba(0, 0, 0, 0.05) 80%
+    );
+
+    z-index: -1;
+}
+
+.campaign-index {
+    position: absolute;
+    top: 110px;
+    left: var(--page-padding);
+    right: var(--page-padding);
+
+    display: flex;
+    justify-content: space-between;
+
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.campaign-content {
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    display: block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.campaign h1 {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 8vw, 140px);
+    line-height: 0.88;
+    font-weight: 700;
+    letter-spacing: -0.065em;
+}
+
+.campaign p {
+    font-size: 14px;
+    color: #aaaaaa;
+    margin-top: 26px;
+}
+
+.outline-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+
+    border: 1px solid #777777;
+    padding: 18px 22px;
+    margin-top: 35px;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+.outline-button:hover {
+    background: var(--white);
+    color: var(--black);
+}
+
+.campaign-number {
+    position: absolute;
+    right: var(--page-padding);
+    bottom: 30px;
+
+    font-family: var(--font-display);
+    font-size: clamp(90px, 20vw, 320px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.08em;
+
+    color: rgba(255, 255, 255, 0.035);
+    pointer-events: none;
+}
+
+/* ========================================
+   COLLECTION
+======================================== */
+
+.collection {
+    padding: 110px var(--page-padding);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 42px;
+}
+
+.section-heading h2 {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 6vw, 90px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.06em;
+}
+
+.section-index {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.product-image {
+    position: relative;
+    aspect-ratio: 4 / 5;
+
+    background: radial-gradient(
+        ellipse at center,
+        #242424,
+        #121212 75%
+    );
+
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.product-index {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+.image-placeholder {
+    color: #666666;
+    font-size: clamp(9px, 1.3vw, 14px);
+    letter-spacing: 3px;
+}
+
+.product-information {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 0;
+}
+
+.product-information h3 {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.product-information p {
+    margin-top: 9px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+}
+
+.product-arrow {
+    font-size: 20px;
+    color: var(--muted);
+}
+
+/* ========================================
+   ABOUT
+======================================== */
+
+.about {
+    min-height: 65vh;
+    padding: 100px var(--page-padding);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    background: #101010;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.about h2 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 5vw, 80px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+}
+
+.about-signature {
+    margin-top: 35px;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 4px;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.footer {
+    padding: 70px var(--page-padding) 25px;
+}
+
+.footer img {
+    width: 280px;
+    height: 120px;
+    object-fit: contain;
+    margin: 0 auto 55px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding-top: 25px;
+    border-top: 1px solid var(--line);
+
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+    :root {
+        --header-height: 66px;
+        --page-padding: 5%;
+    }
+
+    .brand-slot {
+        width: 112px;
+        height: 42px;
+    }
+
+    .navigation {
+        display: none;
+    }
+
+    .header-actions {
+        gap: 15px;
+    }
+
+    .icon-button svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .menu-button {
+        display: grid;
+    }
+
+    .mobile-menu {
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        width: 100%;
+
+        background: var(--black);
+        padding: 35px var(--page-padding);
+
+        flex-direction: column;
+        gap: 30px;
+
+        border-bottom: 1px solid var(--line);
+        z-index: 99;
+    }
+
+    .mobile-menu.is-open {
+        display: flex;
+    }
+
+    .mobile-menu a {
+        font-size: 20px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .brand-logo {
+        width: 90vw;
+        height: 50vh;
+    }
+
+    .intro-top {
+        top: 24px;
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .intro-index {
+        display: none;
+    }
+
+    .intro-bottom {
+        bottom: 45px;
+    }
+
+    .campaign {
+        padding-bottom: 60px;
+    }
+
+    .campaign-index {
+        top: 95px;
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .campaign h1 {
+        font-size: clamp(42px, 11vw, 80px);
+    }
+
+    .collection {
+        padding-top: 70px;
+        padding-bottom: 70px;
+    }
+
+    .product-grid {
+        gap: 10px;
+    }
+
+    .product-information h3 {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .product-information p {
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    .product-arrow {
+        font-size: 14px;
+    }
+
+    .product-index {
+        top: 12px;
+        left: 12px;
+    }
+
+    .image-placeholder {
+        letter-spacing: 1px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* CAMPAÑA CINEMATOGRÁFICA UMBRA */
+
+.campaign {
+    position: relative;
+    overflow: hidden;
+}
+
+.campaign-background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: none;
+}
+
+.campaign-background::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("../assets/images/campaign.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    animation: campaignMotion 16s ease-in-out infinite alternate;
+}
+
+@keyframes campaignMotion {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.06);
+    }
+}
+
+/* ADAPTACIÓN A MÓVILES */
+
+@media (max-width: 768px) {
+    .campaign-background::before {
+        background-position: 88% center;
+    }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+    .campaign-background::before {
+        animation: none;
+    }
+}
